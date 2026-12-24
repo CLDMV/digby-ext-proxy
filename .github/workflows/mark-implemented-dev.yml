@@ -6,7 +6,7 @@
 #	@Email: <Shinrai@users.noreply.github.com>
 #	-----
 #	@Last modified by: Nate Corcoran <CLDMV> (Shinrai@users.noreply.github.com)
-#	@Last modified time: 2026-12-06T18:56:07-08:00 (1796612167)
+#	@Last modified time: 2026-12-23T23:51:54-08:00 (1798098714)
 #	-----
 #	@Copyright: Copyright (c) 2013-2026 Catalyzed Motivation Inc. All rights reserved.
 #
@@ -23,6 +23,21 @@
 # range excludes everything already on the default branch or on `next`, so
 # promoting dev → next never re-marks, and an issue already at
 # `status: implemented` (or verified) is never downgraded.
+
+# Individual repo: .github/workflows/mark-implemented-dev.yml
+#
+# Part of the standard v4 set: every v4 repo carries it, staging repos
+# included. On a push to `dev` it moves each open issue whose fix is in dev's
+# unreleased commits to `status: implemented - dev` — "built, not yet on the
+# integration branch". A repo with no `dev` branch never auto-triggers it, and
+# a manual dispatch runs only from the `dev` branch itself. The `next`/`hotfixes` equivalent ships inside next-release.yml /
+# hotfixes-release.yml. The issue stays open; it moves to `status: implemented`
+# when the work is promoted and closes when the release ships. See
+# reusable-mark-implemented-dev.yml for the mechanics.
+#
+# No customization needed. The commit range excludes everything already on the
+# default branch or on `next`, so promoting dev → next never re-marks, and an
+# issue already at `status: implemented` (or verified) is never downgraded.
 name: 🏷️ Mark Implemented on Dev
 
 on:
